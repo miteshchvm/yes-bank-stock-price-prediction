@@ -1,0 +1,88 @@
+{
+  "saved_model_holdout": {
+    "MAE": 9.8966,
+    "median_abs_error": 4.7267,
+    "RMSE": 15.3836,
+    "R2": 0.98559,
+    "MAPE": 11.5482,
+    "median_pct_error": 5.28
+  },
+  "ols_holdout": {
+    "MAE": 9.8703,
+    "median_abs_error": 4.7063,
+    "RMSE": 15.3494,
+    "R2": 0.98565,
+    "MAPE": 11.5172,
+    "median_pct_error": 5.3
+  },
+  "midpoint_holdout": {
+    "MAE": 13.1699,
+    "median_abs_error": 7.6,
+    "RMSE": 20.5088,
+    "R2": 0.97438,
+    "MAPE": 14.3147,
+    "median_pct_error": 7.42
+  },
+  "ridge_vs_midpoint": {
+    "months_ridge_closer": 24,
+    "months": 37,
+    "wilcoxon_p_absolute_error": 0.031,
+    "rmse_gain_95ci": [
+      -1.74,
+      11.96
+    ],
+    "mae_gain_95ci": [
+      0.28,
+      6.8
+    ],
+    "share_of_resamples_without_rmse_gain": 0.087,
+    "cv_rmse_by_fold": [
+      {
+        "ridge": 2.513,
+        "midpoint": 2.822
+      },
+      {
+        "ridge": 2.55,
+        "midpoint": 2.936
+      },
+      {
+        "ridge": 4.774,
+        "midpoint": 5.544
+      },
+      {
+        "ridge": 4.83,
+        "midpoint": 6.376
+      },
+      {
+        "ridge": 8.89,
+        "midpoint": 12.961
+      }
+    ],
+    "cv_rmse_mean": {
+      "ridge": 4.711,
+      "midpoint": 6.128
+    }
+  },
+  "ridge_vs_ols": {
+    "largest_prediction_gap_rupees": 0.58,
+    "ols_rmse_advantage_95ci": [
+      -0.02,
+      0.11
+    ]
+  },
+  "shuffling_check_raw_price_ols": {
+    "chronological_rmse_last_37_months": 15.82,
+    "shuffled_folds_rmse_same_37_months": 12.57,
+    "shuffled_folds_rmse_all_months": 7.3
+  },
+  "review_rule_flags": {
+    "holdout": 17,
+    "holdout_months": 37,
+    "training": 18,
+    "training_months": 148
+  },
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 42
+  }
+}

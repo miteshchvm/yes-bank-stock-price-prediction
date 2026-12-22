@@ -1,0 +1,61 @@
+{
+  "project": "Yes Bank Stock Closing Price Prediction",
+  "model_type": "Ridge regression (alpha = 0.3) inside a RatioCloseRegressor pipeline",
+  "target": "Close / Open ratio; predicted Close = Open x predicted ratio, clipped to [Low, High]",
+  "input_columns": [
+    "Open",
+    "High",
+    "Low"
+  ],
+  "features": [
+    "high_to_open",
+    "low_to_open",
+    "open_pos"
+  ],
+  "hyperparameters": {
+    "alpha": 0.3
+  },
+  "training": {
+    "months": 148,
+    "start": "2005-07",
+    "end": "2017-10"
+  },
+  "holdout": {
+    "months": 37,
+    "start": "2017-11",
+    "end": "2020-11"
+  },
+  "cv": {
+    "scheme": "TimeSeriesSplit(n_splits=5) on the training set",
+    "rmse_mean": 4.7112,
+    "rmse_sd": 2.323,
+    "fold_rmse": [
+      2.513,
+      2.5497,
+      4.7735,
+      4.8303,
+      8.8896
+    ]
+  },
+  "holdout_metrics": {
+    "MAE": 9.8966,
+    "MSE": 236.656,
+    "RMSE": 15.3836,
+    "R2": 0.9856,
+    "MAPE": 11.5482
+  },
+  "baselines_holdout_rmse": {
+    "Mean (train)": 143.9137,
+    "Open (Close = Open)": 38.7591,
+    "Midpoint (High+Low)/2": 20.5088
+  },
+  "usage": "from yes_bank_pipeline import predict_close; predict_close(model, open_price, high_price, low_price)",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}
